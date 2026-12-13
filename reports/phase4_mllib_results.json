@@ -1,0 +1,226 @@
+{
+  "cutoff_date": "2011-09-09",
+  "feature_columns": [
+    "HistRecency",
+    "HistFrequency",
+    "HistLogMonetary",
+    "HistAOV",
+    "HistTotalItems",
+    "HistUniqueProducts",
+    "HistActiveMonths",
+    "HistTenureDays",
+    "HistAvgDaysBetweenOrders",
+    "HistAvgBasketSKUs",
+    "HistAvgPurchaseHour",
+    "HistQ4Share",
+    "IsUKCustomer",
+    "HistCancelRate"
+  ],
+  "dataset": {
+    "total_historical_customers": 5256,
+    "churned_next_90d": 2967,
+    "retained_next_90d": 2289,
+    "churn_rate_pct": 56.45,
+    "train_rows": 4217,
+    "test_rows": 1039
+  },
+  "supervised_models": [
+    {
+      "model": "Logistic Regression",
+      "roc_auc": 0.7966,
+      "pr_auc": 0.8143,
+      "accuracy": 0.7276,
+      "f1_score": 0.7261,
+      "precision_churn": 0.7448,
+      "recall_churn": 0.7891,
+      "train_cv_seconds": 71.61,
+      "confusion_matrix": {
+        "tn": 292,
+        "fp": 159,
+        "fn": 124,
+        "tp": 464
+      },
+      "best_params": {
+        "regParam": 0.001,
+        "elasticNetParam": 0.5
+      }
+    },
+    {
+      "model": "Random Forest",
+      "roc_auc": 0.8031,
+      "pr_auc": 0.8272,
+      "accuracy": 0.7353,
+      "f1_score": 0.7333,
+      "precision_churn": 0.7472,
+      "recall_churn": 0.8044,
+      "train_cv_seconds": 33.93,
+      "confusion_matrix": {
+        "tn": 291,
+        "fp": 160,
+        "fn": 115,
+        "tp": 473
+      },
+      "best_params": {
+        "numTrees": 100,
+        "maxDepth": 8
+      }
+    },
+    {
+      "model": "Gradient-Boosted Trees",
+      "roc_auc": 0.8055,
+      "pr_auc": 0.823,
+      "accuracy": 0.7324,
+      "f1_score": 0.7307,
+      "precision_churn": 0.7476,
+      "recall_churn": 0.7959,
+      "train_cv_seconds": 146.08,
+      "confusion_matrix": {
+        "tn": 293,
+        "fp": 158,
+        "fn": 120,
+        "tp": 468
+      },
+      "best_params": {
+        "maxDepth": 3,
+        "maxIter": 30
+      }
+    }
+  ],
+  "best_model": "Gradient-Boosted Trees",
+  "feature_importances": {
+    "Logistic Regression (|Coeff|)": {
+      "HistRecency": 0.8585,
+      "HistFrequency": 0.0,
+      "HistLogMonetary": 0.3168,
+      "HistAOV": 0.1352,
+      "HistTotalItems": 0.1314,
+      "HistUniqueProducts": 0.13,
+      "HistActiveMonths": 0.7253,
+      "HistTenureDays": 0.4407,
+      "HistAvgDaysBetweenOrders": 0.1495,
+      "HistAvgBasketSKUs": 0.1088,
+      "HistAvgPurchaseHour": 0.0,
+      "HistQ4Share": 0.1662,
+      "IsUKCustomer": 0.002,
+      "HistCancelRate": 0.0643
+    },
+    "Random Forest": {
+      "HistRecency": 0.2261,
+      "HistFrequency": 0.1229,
+      "HistLogMonetary": 0.0888,
+      "HistAOV": 0.0361,
+      "HistTotalItems": 0.088,
+      "HistUniqueProducts": 0.0657,
+      "HistActiveMonths": 0.1171,
+      "HistTenureDays": 0.0522,
+      "HistAvgDaysBetweenOrders": 0.0643,
+      "HistAvgBasketSKUs": 0.039,
+      "HistAvgPurchaseHour": 0.04,
+      "HistQ4Share": 0.0328,
+      "IsUKCustomer": 0.0029,
+      "HistCancelRate": 0.0243
+    },
+    "Gradient-Boosted Trees": {
+      "HistRecency": 0.2597,
+      "HistFrequency": 0.0237,
+      "HistLogMonetary": 0.0637,
+      "HistAOV": 0.0394,
+      "HistTotalItems": 0.0615,
+      "HistUniqueProducts": 0.114,
+      "HistActiveMonths": 0.056,
+      "HistTenureDays": 0.0666,
+      "HistAvgDaysBetweenOrders": 0.0938,
+      "HistAvgBasketSKUs": 0.0747,
+      "HistAvgPurchaseHour": 0.0342,
+      "HistQ4Share": 0.0916,
+      "IsUKCustomer": 0.0,
+      "HistCancelRate": 0.021
+    }
+  },
+  "kmeans": {
+    "features_used": [
+      "Recency",
+      "LogFrequency",
+      "LogMonetary",
+      "UniqueProductsBought",
+      "CustomerCancelRate"
+    ],
+    "k_evaluation": [
+      {
+        "k": 2,
+        "silhouette": 0.4979,
+        "wssse": 18794.58
+      },
+      {
+        "k": 3,
+        "silhouette": 0.3978,
+        "wssse": 15198.99
+      },
+      {
+        "k": 4,
+        "silhouette": 0.4583,
+        "wssse": 11782.34
+      },
+      {
+        "k": 5,
+        "silhouette": 0.4623,
+        "wssse": 9946.89
+      },
+      {
+        "k": 6,
+        "silhouette": 0.4572,
+        "wssse": 9243.1
+      },
+      {
+        "k": 7,
+        "silhouette": 0.4473,
+        "wssse": 8002.9
+      }
+    ],
+    "best_silhouette_k": 2,
+    "profiled_k": 4,
+    "cluster_profiles": [
+      {
+        "cluster": 3,
+        "customers": 1338,
+        "avg_recency": 48.8,
+        "avg_frequency": 18.0,
+        "avg_monetary": 9626.37,
+        "total_revenue": 12880079.19,
+        "avg_unique_skus": 213.2,
+        "avg_cancel_rate_pct": 16.21
+      },
+      {
+        "cluster": 0,
+        "customers": 1116,
+        "avg_recency": 243.7,
+        "avg_frequency": 3.3,
+        "avg_monetary": 1524.81,
+        "total_revenue": 1701683.59,
+        "avg_unique_skus": 49.8,
+        "avg_cancel_rate_pct": 37.8
+      },
+      {
+        "cluster": 2,
+        "customers": 1977,
+        "avg_recency": 83.7,
+        "avg_frequency": 3.4,
+        "avg_monetary": 947.65,
+        "total_revenue": 1873495.47,
+        "avg_unique_skus": 51.8,
+        "avg_cancel_rate_pct": 1.96
+      },
+      {
+        "cluster": 1,
+        "customers": 1421,
+        "avg_recency": 468.7,
+        "avg_frequency": 1.6,
+        "avg_monetary": 431.6,
+        "total_revenue": 613309.72,
+        "avg_unique_skus": 26.5,
+        "avg_cancel_rate_pct": 0.26
+      }
+    ]
+  },
+  "elapsed_seconds": 279.68
+}

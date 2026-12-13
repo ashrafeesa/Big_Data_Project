@@ -1,0 +1,135 @@
+{
+  "task": "Country-Level Sales Revenue, Total Units & Line Item Count",
+  "correctness": {
+    "reference_engine": "PySpark DataFrames",
+    "total_countries": 43,
+    "all_passed": true,
+    "details": {
+      "Hadoop MapReduce": {
+        "countries_matched": 43,
+        "max_abs_revenue_diff_gbp": 0.0,
+        "max_units_diff": 0,
+        "max_line_count_diff": 0,
+        "passed": true
+      },
+      "PySpark RDD": {
+        "countries_matched": 43,
+        "max_abs_revenue_diff_gbp": 0.0,
+        "max_units_diff": 0,
+        "max_line_count_diff": 0,
+        "passed": true
+      },
+      "Spark SQL": {
+        "countries_matched": 43,
+        "max_abs_revenue_diff_gbp": 0.0,
+        "max_units_diff": 0,
+        "max_line_count_diff": 0,
+        "passed": true
+      },
+      "Pandas": {
+        "countries_matched": 43,
+        "max_abs_revenue_diff_gbp": 0.0,
+        "max_units_diff": 0,
+        "max_line_count_diff": 0,
+        "passed": true
+      }
+    }
+  },
+  "scalability_table": [
+    {
+      "scale": "scale_10pct",
+      "scale_label": "10%",
+      "rows": 100329,
+      "rows_millions": 0.1,
+      "size_mb": 10.4,
+      "pandas_sec": 0.084,
+      "hadoop_mr_sec": 3.197,
+      "pyspark_rdd_sec": 0.361,
+      "pyspark_df_sec": 0.448,
+      "df_vs_mr_speedup": 7.14,
+      "df_vs_rdd_speedup": 0.81
+    },
+    {
+      "scale": "scale_50pct",
+      "scale_label": "50%",
+      "rows": 501647,
+      "rows_millions": 0.5,
+      "size_mb": 52.06,
+      "pandas_sec": 0.334,
+      "hadoop_mr_sec": 3.996,
+      "pyspark_rdd_sec": 0.659,
+      "pyspark_df_sec": 0.542,
+      "df_vs_mr_speedup": 7.37,
+      "df_vs_rdd_speedup": 1.22
+    },
+    {
+      "scale": "scale_100pct",
+      "scale_label": "100%",
+      "rows": 1003294,
+      "rows_millions": 1.0,
+      "size_mb": 104.12,
+      "pandas_sec": 0.659,
+      "hadoop_mr_sec": 5.129,
+      "pyspark_rdd_sec": 1.083,
+      "pyspark_df_sec": 0.56,
+      "df_vs_mr_speedup": 9.16,
+      "df_vs_rdd_speedup": 1.93
+    },
+    {
+      "scale": "scale_300pct",
+      "scale_label": "300%",
+      "rows": 3009882,
+      "rows_millions": 3.01,
+      "size_mb": 312.36,
+      "pandas_sec": 1.886,
+      "hadoop_mr_sec": 9.043,
+      "pyspark_rdd_sec": 2.534,
+      "pyspark_df_sec": 1.208,
+      "df_vs_mr_speedup": 7.49,
+      "df_vs_rdd_speedup": 2.1
+    }
+  ],
+  "combiner_comparison_100pct": {
+    "without_combiner_sec": 6.048,
+    "with_combiner_sec": 5.129,
+    "time_saved_sec": 0.919,
+    "time_saved_pct": 15.2
+  },
+  "bonus_100pct": {
+    "spark_sql_csv_sec": 1.704,
+    "pyspark_df_parquet_sec": 0.842,
+    "parquet_country_count": 43
+  },
+  "top5_countries_verified": [
+    {
+      "Country": "United Kingdom",
+      "total_revenue": 16800457.64,
+      "total_units": 9176000,
+      "line_item_count": 923523
+    },
+    {
+      "Country": "Ireland",
+      "total_revenue": 623414.16,
+      "total_units": 336088,
+      "line_item_count": 16913
+    },
+    {
+      "Country": "Netherlands",
+      "total_revenue": 549773.41,
+      "total_units": 383625,
+      "line_item_count": 4981
+    },
+    {
+      "Country": "Germany",
+      "total_revenue": 383289.0,
+      "total_units": 223088,
+      "line_item_count": 15787
+    },
+    {
+      "Country": "France",
+      "total_revenue": 311090.29,
+      "total_units": 270582,
+      "line_item_count": 13160
+    }
+  ]
+}

@@ -14,6 +14,9 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+~$*
+graphify-out/
+data/benchmarks/
 
 # Uncomment the line below if your HDFS backup archives exceed GitHub's 100 MB per-file limit
 # (and share them via GitHub Releases or cloud storage instead):

@@ -1,0 +1,30 @@
+{
+  "scale_10pct": {
+    "rows": 100329,
+    "size_bytes": 10900212,
+    "size_mb": 10.4,
+    "local_path": "/home/jovyan/work/data/benchmarks/scale_10pct.csv",
+    "hdfs_path": "hdfs://namenode:9000/bigdata_project/benchmarks/scale_10pct/data.csv"
+  },
+  "scale_50pct": {
+    "rows": 501647,
+    "size_bytes": 54588456,
+    "size_mb": 52.06,
+    "local_path": "/home/jovyan/work/data/benchmarks/scale_50pct.csv",
+    "hdfs_path": "hdfs://namenode:9000/bigdata_project/benchmarks/scale_50pct/data.csv"
+  },
+  "scale_100pct": {
+    "rows": 1003294,
+    "size_bytes": 109178872,
+    "size_mb": 104.12,
+    "local_path": "/home/jovyan/work/data/benchmarks/scale_100pct.csv",
+    "hdfs_path": "hdfs://namenode:9000/bigdata_project/benchmarks/scale_100pct/data.csv"
+  },
+  "scale_300pct": {
+    "rows": 3009882,
+    "size_bytes": 327536398,
+    "size_mb": 312.36,
+    "local_path": "/home/jovyan/work/data/benchmarks/scale_300pct.csv",
+    "hdfs_path": "hdfs://namenode:9000/bigdata_project/benchmarks/scale_300pct/data.csv"
+  }
+}

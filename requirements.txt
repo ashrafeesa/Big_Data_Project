@@ -1,0 +1,10 @@
+# Core Big Data & Analytics dependencies for Big Data Analytics Final Project
+# (Installed inside the spark-jupyter Docker container; pyspark 3.5.3 is pre-installed in the base image)
+openpyxl>=3.1.2
+pyarrow>=14.0.0
+pandas>=2.1.0
+numpy>=1.26.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+scipy>=1.11.0
+nbconvert>=7.16.0

@@ -1,0 +1,70 @@
+{
+  "pipeline": "Phase 2 - Cleaning & Feature Engineering",
+  "steps": {
+    "deduplication": {
+      "rows_before": 1067371,
+      "duplicates_removed": 34335,
+      "rows_after": 1033036
+    },
+    "quality_flags": {
+      "cancelled_rows": 19104,
+      "guest_customer_rows": 235151,
+      "missing_description_rows": 4275,
+      "invalid_price_rows": 6019,
+      "non_positive_qty_rows": 22496,
+      "non_product_code_rows": 5869,
+      "total_distinct_invoices": 53628,
+      "cancelled_distinct_invoices": 8292
+    },
+    "filtering": {
+      "after_removing_cancelled": 1013932,
+      "after_removing_non_positive_qty": 1010539,
+      "after_removing_invalid_price": 1007913,
+      "after_removing_non_product_codes": 1003294,
+      "after_removing_missing_description": 1003294
+    },
+    "outliers": {
+      "method": "99.9th percentile flagging (relativeError=0.0001, preserved for wholesale integrity)",
+      "thresholds": {
+        "Quantity_p999": 480.0,
+        "Price_p999": 34.95,
+        "TotalAmount_p999": 745.0,
+        "Quantity_IQR": 11.0,
+        "Price_IQR": 2.88,
+        "TotalAmount_IQR": 13.57
+      },
+      "counts": {
+        "qty_outliers": 1024,
+        "price_outliers": 966,
+        "amount_outliers": 1038,
+        "any_outlier": 2656
+      }
+    }
+  },
+  "raw": {
+    "row_count": 1067371,
+    "null_counts": {
+      "Invoice": 0,
+      "StockCode": 0,
+      "Description": 4382,
+      "Quantity": 0,
+      "InvoiceDate": 0,
+      "Price": 0,
+      "CustomerID": 243007,
+      "Country": 0
+    },
+    "min_date": "2009-12-01 07:45:00",
+    "max_date": "2011-12-09 12:50:00"
+  },
+  "final": {
+    "clean_rows": 1003294,
+    "clean_invoices": 39516,
+    "clean_products": 4721,
+    "clean_countries": 43,
+    "registered_customers": 5852,
+    "guest_rows_retained": 226717,
+    "total_revenue": 19643299.89,
+    "retention_rate_pct": 94.0,
+    "elapsed_seconds": 42.53
+  }
+}

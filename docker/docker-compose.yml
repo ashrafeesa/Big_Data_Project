@@ -44,6 +44,34 @@
       - datanode_data:/hadoop/dfs/data
     command: ["hdfs", "datanode"]
 
+  spark-jupyter:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.spark
+    container_name: spark-jupyter
+    hostname: spark-jupyter
+    restart: unless-stopped
+    depends_on:
+      - namenode
+      - datanode
+    ports:
+      - "8888:8888"
+      - "4040:4040"
+    environment:
+      JUPYTER_ENABLE_LAB: "yes"
+      HADOOP_USER_NAME: hadoop
+      HDFS_NAMENODE_URL: hdfs://namenode:9000
+      PYTHONPATH: /usr/local/spark/python:/usr/local/spark/python/lib/py4j-0.10.9.7-src.zip
+      PYSPARK_PYTHON: python3
+      PYSPARK_DRIVER_PYTHON: python3
+      SPARK_DRIVER_MEMORY: 4g
+    volumes:
+      - ../:/home/jovyan/work
+    command: >
+      start-notebook.py
+      --IdentityProvider.token=''
+      --ServerApp.password=''
+
 volumes:
   namenode_data:
   datanode_data:

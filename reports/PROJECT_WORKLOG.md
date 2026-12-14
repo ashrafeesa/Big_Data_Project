@@ -180,3 +180,11 @@ This document records every technical step, decision, issue encountered, fix app
   - Deleted redundant intermediate JSON/MD files (`phase2_eda_results.json`, `phase2_eda_enriched_results.json`, `phase2_feature_engineering_audit.json`, `phase3_mapreduce_results.json`, `phase3_spark_pandas_results.json`, `phase3_mapreduce_log.txt`, and separate phase summary `.md` files), consolidating all step-by-step documentation into `reports/PROJECT_WORKLOG.md`.
 - **Updated `README.md`**: Added full repository structure and step-by-step reproducibility commands for Phases 1–4 as required by `BDA Final Project.pdf`.
 - **Flattened `src/`**: Moved all 13 Python scripts directly into `src/`, removed `src/phase{2,3,4}/`, and updated references in `README.md` and the Phase 2 & Phase 3 notebooks.
+
+---
+
+## Step 11 — Final Project Report (`Big_Data_Analytics_Final_Report.docx`)
+- **Format**: Generated styled Microsoft Word report `Big_Data_Analytics_Final_Report.docx` (editable `.docx` ready to fill in team names/IDs and export to PDF for final submission).
+- **Structure**:
+  - **Page 1**: Dedicated Title Page & 8-row editable Team Members table (with Ashraf Khamis Ahmed Eesa `23011224` pre-filled).
+  - **Pages 2–12+**: Abstract & KPI Summary; Phase 1 (Problem, 8 Questions, Online Retail II UCI URL & Schema, Five Vs, Dockerized HDFS + Spark Cluster & Verification); Phase 2 (Cleaning Audit, Descriptive Stats, Feature Engineering Catalog, 12 Embedded High-Res EDA Figures, Regional Top Products & Quintile RFM Table); Phase 3 (MapReduce Streaming vs. PySpark RDD/DF/SQL vs. Pandas, 4-Way Exact £0.00 Correctness Table, 4-Scale Scalability Table, Combiner Impact & 3 Charts); Phase 4 (Leak-Free Temporal Churn MLlib Comparison, ROC/Confusion/Feature Importance Charts & Unsupervised K-Means `k=4` Personas); Section 5 (Evidence-Based Answers to All 8 Questions, 6 Insights, 5 Practical Recommendations, Limitations & Conclusion).
